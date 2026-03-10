@@ -32,7 +32,18 @@ Set the market from `$ARGUMENTS`. If not provided, ask using `AskUserQuestion`.
 
 Generate a URL-safe slug.
 
-### 2. Load Input Data from Vault
+### 2. Load Researcher Context
+
+```bash
+cat ~/Research-Vault/context.json 2>/dev/null
+```
+
+If context exists, use it silently:
+- Weight gaps by feasibility given user's profile (solo + bootstrap = penalize capital-heavy gaps)
+- If `preferences.focus_segments` is set, highlight gaps in those segments
+- Note when a gap is outside the user's stated preferences (but still show it — evidence trumps preferences)
+
+### 3. Load Input Data from Vault
 
 This skill depends on prior research. Check for JSON data:
 
@@ -57,7 +68,7 @@ Proceeding with fresh condensed research (results will be less comprehensive).
 
 If no prior data, run a condensed version: launch a single researcher agent to do a quick search, write results to vault, then proceed.
 
-### 3. Launch Analyst Agent
+### 4. Launch Analyst Agent
 
 Use the `Agent` tool to launch an **analyst** agent (subagent_type: general-purpose) with:
 
@@ -80,7 +91,7 @@ Use the `Agent` tool to launch an **analyst** agent (subagent_type: general-purp
 
 The analyst MUST follow the analyst agent definition and gaps schema.
 
-### 4. Verify Output
+### 5. Verify Output
 
 After the analyst returns, read the output JSON to verify it was written correctly:
 
@@ -88,7 +99,7 @@ After the analyst returns, read the output JSON to verify it was written correct
 cat ~/Research-Vault/data/gaps-<slug>-YYYY-MM-DD.json | head -5
 ```
 
-### 5. Present Markdown Summary to User
+### 6. Present Markdown Summary to User
 
 Read the gaps JSON and display a human-readable summary:
 

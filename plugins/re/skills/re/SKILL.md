@@ -73,10 +73,22 @@ Researchers (parallel) → JSON (vault/data/) → Analyst → JSON → Markdown 
 | Brave Search | Active / Not configured | 2,000 free queries/month |
 | Playwright | Active / Not configured | Browser automation |
 
+### Researcher Profile
+
+If `~/Research-Vault/context.json` exists, display:
+
+**Profile**: <business_type> | <team> | <geography>
+**Notes**: <notes or "None">
+
+If not:
+
+**Profile**: Not configured — run `/re:setup` or it will ask on first research
+
 ### Available Commands
 
 | Command | Description |
 |---------|-------------|
+| `/re:setup` | Set up your researcher profile (3 questions) |
 | `/re:research <industry>` | Find complaints, pain points, real user feedback |
 | `/re:competitors <niche>` | Map competitors, pricing, weaknesses |
 | `/re:gaps <market>` | Cross-reference complaints vs existing solutions |

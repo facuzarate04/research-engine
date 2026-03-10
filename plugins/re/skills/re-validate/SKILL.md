@@ -34,7 +34,19 @@ If the idea is vague, ask the user to clarify using `AskUserQuestion`.
 
 Generate a URL-safe slug.
 
-### 2. Check Vault for Prior Research
+### 2. Load Researcher Context
+
+```bash
+cat ~/Research-Vault/context.json 2>/dev/null
+```
+
+If context exists, use it silently:
+- Adjust barrier assessment based on `profile.team` (solo = feasibility matters more)
+- Adjust revenue expectations based on `profile.budget` (bootstrap = favor low-capital ideas)
+- If `geography` is set, factor in geographic-specific barriers
+- Reference `preferences.industries_explored` to connect to prior research
+
+### 3. Check Vault for Prior Research
 
 ```bash
 ls ~/Research-Vault/data/*.json 2>/dev/null
@@ -42,7 +54,7 @@ ls ~/Research-Vault/data/*.json 2>/dev/null
 
 Look for any related research, competitor, or gap analysis data. If found, read it — this significantly improves validation quality.
 
-### 3. Launch Parallel Research Agents
+### 4. Launch Parallel Research Agents
 
 Scale based on available prior data:
 
@@ -67,7 +79,7 @@ Launch agents in parallel using the `Agent` tool — all in a SINGLE message:
 - `<target customer> "how do you" OR "what do you use for" <problem>`
 - Write to `/tmp/re-research/<slug>/demand.json`
 
-### 4. Build Validation JSON
+### 5. Build Validation JSON
 
 After agents return, read partial results and prior vault data. Build the validation JSON:
 
@@ -85,7 +97,7 @@ After agents return, read partial results and prior vault data. Build the valida
 6. Determine assessment: `promising`, `needs_work`, `high_risk`, `likely_dead`
 7. Write honest_take (2-3 paragraphs)
 
-### 5. Write Final JSON to Vault
+### 6. Write Final JSON to Vault
 
 ```
 ~/Research-Vault/data/validate-<slug>-YYYY-MM-DD.json
@@ -93,7 +105,7 @@ After agents return, read partial results and prior vault data. Build the valida
 
 Follow the validate schema. Reference any prior research files in `metadata.prior_research_used`.
 
-### 6. Present Markdown Summary to User
+### 7. Present Markdown Summary to User
 
 ```markdown
 ## Validation: <idea>
@@ -158,7 +170,7 @@ Follow the validate schema. Reference any prior research files in `metadata.prio
 - `/re:export` to save findings
 ```
 
-### 7. Cleanup
+### 8. Cleanup
 
 ```bash
 rm -rf /tmp/re-research/<slug>/

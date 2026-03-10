@@ -33,7 +33,35 @@ Set the research topic from `$ARGUMENTS`. If no topic provided, ask the user usi
 
 Generate a URL-safe slug from the topic (e.g., "inventory management for SMBs" → "inventory-management-smbs").
 
-### 2. Check for Prior Research
+### 2. Load Researcher Context
+
+Check for user context:
+
+```bash
+cat ~/Research-Vault/context.json 2>/dev/null
+```
+
+**If context exists**: Read it silently. Use it to adjust behavior:
+- If `geography` is `argentina` or `latam`, automatically include LATAM agent
+- If `preferences.avoid_segments` includes segments, skip those in search queries
+- If `preferences.known_competitors` has entries, don't waste time re-discovering them
+- If `notes` has relevant info, factor it into search strategy
+
+**If context doesn't exist AND this is the first research ever** (no prior JSON files in vault): While launching the researcher agents (step 4), simultaneously ask the user 3 quick questions using `AskUserQuestion`. Ask all 3 in a SINGLE question to minimize interruption:
+
+```
+Quick setup (helps me research better — answer in one message or press enter to skip):
+
+1. What kind of business? (SaaS / marketplace / service / not sure)
+2. Your situation? (solo dev / small team / company / just researching)
+3. Where? (Argentina / LATAM / global)
+```
+
+If the user responds, write `~/Research-Vault/context.json` following the context schema. If they skip, proceed without context — don't ask again.
+
+**If context doesn't exist but prior research exists**: Don't ask. The user chose not to set up context.
+
+### 3. Check for Prior Research
 
 Before launching any searches, check the vault for existing research on this topic:
 
@@ -46,7 +74,7 @@ If prior research exists:
 - Inform the user what was found
 - Focus new research on gaps and updates rather than repeating
 
-### 3. Determine Effort Level
+### 4. Determine Effort Level
 
 Scale the number of agents based on topic complexity:
 
@@ -56,7 +84,7 @@ Scale the number of agents based on topic complexity:
 
 Each agent should make **5-10 tool calls max** (3-5 searches + 2-5 fetches). Stop after 3 failed searches on a source type.
 
-### 4. Launch Parallel Researcher Agents
+### 5. Launch Parallel Researcher Agents
 
 Use the `Agent` tool to launch **multiple researcher agents in parallel**, each focused on a different source cluster. Launch them all in a SINGLE message with multiple Agent tool calls:
 
@@ -87,7 +115,7 @@ Use the `Agent` tool to launch **multiple researcher agents in parallel**, each 
 
 Each agent MUST follow the researcher agent definition and write valid JSON following the research schema. Each partial JSON should have the same structure as the full research schema but only covering their assigned platforms.
 
-### 5. Merge and Synthesize
+### 6. Merge and Synthesize
 
 After all agents return, read the partial JSON files:
 
@@ -105,7 +133,7 @@ Merge all findings into a single research JSON:
 7. Assign sequential `id` values (pp-001, pp-002, etc.)
 8. Rank pain points by frequency (highest first)
 
-### 6. Write Final JSON to Vault
+### 7. Write Final JSON to Vault
 
 Write the merged JSON to the vault:
 
@@ -115,7 +143,7 @@ Write the merged JSON to the vault:
 
 Use the `Write` tool. This is the **source of truth** — all other outputs derive from it.
 
-### 7. Present Markdown Summary to User
+### 8. Present Markdown Summary to User
 
 Display a human-readable summary derived from the JSON:
 
@@ -153,7 +181,7 @@ Display a human-readable summary derived from the JSON:
 - `/re:gaps "<market>"` to cross-reference with solutions
 ```
 
-### 8. Cleanup Temp Files
+### 9. Cleanup Temp Files
 
 After writing the final JSON to vault, clean up:
 

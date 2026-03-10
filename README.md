@@ -61,6 +61,7 @@ cp .mcp.json.example .mcp.json
 | Command | Description |
 |---------|-------------|
 | `/re` | Status and help |
+| `/re:setup` | Set up your researcher profile (optional, 3 questions) |
 | `/re:research <industry>` | Find complaints and pain points |
 | `/re:competitors <niche>` | Map competitor landscape |
 | `/re:gaps <market>` | Find unmet needs |

@@ -34,7 +34,18 @@ Set the sector from `$ARGUMENTS`. If not provided, ask using `AskUserQuestion`.
 
 Generate a URL-safe slug.
 
-### 2. Check Vault for Prior Research
+### 2. Load Researcher Context
+
+```bash
+cat ~/Research-Vault/context.json 2>/dev/null
+```
+
+If context exists, use it silently:
+- Reference `profile.business_type` when assessing regulatory requirements (SaaS vs marketplace have different compliance needs)
+- Use `profile.team` to assess export feasibility (solo = harder to manage multi-country compliance)
+- Check `preferences.industries_explored` for related prior research
+
+### 3. Check Vault for Prior Research
 
 ```bash
 ls ~/Research-Vault/data/*<slug>*.json 2>/dev/null
@@ -42,7 +53,7 @@ ls ~/Research-Vault/data/*<slug>*.json 2>/dev/null
 
 Read any prior research, competitor, or gap data for this sector. It enriches the Argentina analysis.
 
-### 3. Determine Effort Level and Launch Agents
+### 4. Determine Effort Level and Launch Agents
 
 Scale based on sector complexity:
 
@@ -78,7 +89,7 @@ Launch all in a SINGLE message using the `Agent` tool:
 - Currency/pricing analysis for each LATAM market
 - Write to `/tmp/re-research/<slug>/export.json`
 
-### 4. Build Argentina JSON
+### 5. Build Argentina JSON
 
 After all agents return, read partial results and build the complete Argentina analysis:
 
@@ -89,7 +100,7 @@ After all agents return, read partial results and build the complete Argentina a
 5. Build `export_potential` with per-country assessments
 6. Write `honest_assessment` (2-3 paragraphs)
 
-### 5. Write Final JSON to Vault
+### 6. Write Final JSON to Vault
 
 ```
 ~/Research-Vault/data/argentina-<slug>-YYYY-MM-DD.json
@@ -97,7 +108,7 @@ After all agents return, read partial results and build the complete Argentina a
 
 Follow the argentina schema.
 
-### 6. Present Markdown Summary to User
+### 7. Present Markdown Summary to User
 
 ```markdown
 ## Argentina Market Brief: <sector>
@@ -154,7 +165,7 @@ Follow the argentina schema.
 - `/re:export` to save findings
 ```
 
-### 7. Cleanup
+### 8. Cleanup
 
 ```bash
 rm -rf /tmp/re-research/<slug>/

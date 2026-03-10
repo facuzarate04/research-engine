@@ -33,7 +33,19 @@ Set the niche from `$ARGUMENTS`. If no niche provided, ask the user using `AskUs
 
 Generate a URL-safe slug from the niche.
 
-### 2. Check for Prior Research
+### 2. Load Researcher Context
+
+```bash
+cat ~/Research-Vault/context.json 2>/dev/null
+```
+
+If context exists, use it silently:
+- Filter by `preferences.focus_segments` when relevant
+- Skip competitors in `preferences.known_competitors` (already known)
+- If `geography` is `argentina`/`latam`, include local competitors automatically
+- Adjust target market focus based on `profile.business_type`
+
+### 3. Check for Prior Research
 
 ```bash
 ls ~/Research-Vault/data/*competitors*<slug>*.json 2>/dev/null
@@ -42,7 +54,7 @@ ls ~/Research-Vault/data/*research*<slug>*.json 2>/dev/null
 
 If prior competitor data exists, read it. If prior research (pain points) exists, use it to inform what complaints to look for in reviews.
 
-### 3. Discover Competitors
+### 4. Discover Competitors
 
 Use the `Agent` tool to launch a **researcher** agent (subagent_type: general-purpose, model: sonnet) to find competitors:
 
@@ -63,7 +75,7 @@ Use the `Agent` tool to launch a **researcher** agent (subagent_type: general-pu
 
 Write to `/tmp/re-research/<slug>/discovery.json`.
 
-### 4. Deep Dive — Parallel Scraping
+### 5. Deep Dive — Parallel Scraping
 
 Scale the number of scrapers based on competitors found:
 
@@ -81,7 +93,7 @@ Each scraper agent receives:
 - Output path: `/tmp/re-research/<slug>/comp-<name-slug>.json`
 - Must follow the scraper agent definition and output the competitor JSON structure
 
-### 5. Merge and Build Landscape
+### 6. Merge and Build Landscape
 
 After all scraper agents return, read all partial JSONs:
 
@@ -98,7 +110,7 @@ Build the final competitors JSON:
    - Underserved segments (who's being ignored)
 4. Set `confidence` based on data completeness
 
-### 6. Write Final JSON to Vault
+### 7. Write Final JSON to Vault
 
 ```
 ~/Research-Vault/data/competitors-<slug>-YYYY-MM-DD.json
@@ -106,7 +118,7 @@ Build the final competitors JSON:
 
 This is the **source of truth**.
 
-### 7. Present Markdown Summary to User
+### 8. Present Markdown Summary to User
 
 ```markdown
 ## Competitor Landscape: <niche>
@@ -142,7 +154,7 @@ This is the **source of truth**.
 - `/re:validate "<idea>"` if you have a specific angle
 ```
 
-### 8. Cleanup Temp Files
+### 9. Cleanup Temp Files
 
 ```bash
 rm -rf /tmp/re-research/<slug>/
