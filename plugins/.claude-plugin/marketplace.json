@@ -1,0 +1,13 @@
+{
+  "name": "local-research-engine",
+  "owner": {
+    "name": "Facundo Zarate"
+  },
+  "plugins": [
+    {
+      "name": "re",
+      "source": "./re",
+      "description": "Research Engine - Realistic, evidence-based startup market research"
+    }
+  ]
+}

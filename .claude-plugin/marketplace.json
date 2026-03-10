@@ -1,0 +1,13 @@
+{
+  "name": "research-engine",
+  "owner": {
+    "name": "Facundo Zarate"
+  },
+  "plugins": [
+    {
+      "name": "re",
+      "source": "./plugins/re",
+      "description": "Evidence-based startup market research with structured JSON data layer. Parallel multi-agent architecture."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "2.0",
+  "type": "research",
+  "topic": "inventory management for SMBs",
+  "slug": "inventory-management-smbs",
+  "date": "2026-03-09",
+  "confidence": "medium",
+  "sources_searched": 18,
+  "platforms_searched": ["reddit", "hn", "g2", "capterra", "web"],
+  "pain_points": [
+    {
+      "id": "pp-001",
+      "title": "No real-time sync across multiple warehouses",
+      "severity": "blocking",
+      "confidence": "high",
+      "frequency": 8,
+      "quotes": [
+        {
+          "text": "We lost $5k last month because our system showed stock at warehouse A when it was actually at B. 24-hour sync delay is unacceptable.",
+          "source_url": "https://reddit.com/r/smallbusiness/comments/example1",
+          "source_platform": "reddit",
+          "date": "2026-01"
+        },
+        {
+          "text": "The multi-location inventory sync is the #1 reason we're looking to switch. Everything else is fine but this kills us.",
+          "source_url": "https://www.g2.com/products/example/reviews#example2",
+          "source_platform": "g2",
+          "date": "2025-11"
+        }
+      ],
+      "tags": ["sync", "multi-location", "real-time", "warehouse"]
+    },
+    {
+      "id": "pp-002",
+      "title": "Pricing too expensive for businesses under 10 employees",
+      "severity": "annoying",
+      "confidence": "medium",
+      "frequency": 5,
+      "quotes": [
+        {
+          "text": "Why do I need to pay $79/mo just to track 500 items? I'm a one-person shop.",
+          "source_url": "https://reddit.com/r/entrepreneur/comments/example3",
+          "source_platform": "reddit",
+          "date": "2026-02"
+        }
+      ],
+      "tags": ["pricing", "smb", "affordability"]
+    },
+    {
+      "id": "pp-003",
+      "title": "Poor barcode scanning accuracy on mobile",
+      "severity": "annoying",
+      "confidence": "medium",
+      "frequency": 4,
+      "quotes": [
+        {
+          "text": "The mobile scanner misreads about 1 in 10 barcodes. We end up typing them manually anyway.",
+          "source_url": "https://www.capterra.com/p/example/reviews/",
+          "source_platform": "capterra",
+          "date": "2025-12"
+        }
+      ],
+      "tags": ["mobile", "barcode", "scanning", "accuracy"]
+    }
+  ],
+  "market_signals": [
+    {
+      "signal": "Search interest for 'real-time inventory tracking' up 35% YoY",
+      "source_url": "https://trends.google.com/trends/explore?q=real-time+inventory+tracking",
+      "type": "trend"
+    },
+    {
+      "signal": "Sortly raised $5M Series A for SMB inventory management (Feb 2026)",
+      "source_url": "https://www.crunchbase.com/organization/sortly",
+      "type": "funding"
+    }
+  ],
+  "data_gaps": [
+    "No Trustpilot data found — most inventory tools not listed there",
+    "Limited data on businesses with <5 employees",
+    "No Spanish-language sources searched (not a LATAM-specific query)"
+  ],
+  "metadata": {
+    "researcher_agents": ["reddit", "reviews", "hn-tech"],
+    "total_tool_calls": 21,
+    "search_queries_used": [
+      "site:reddit.com inventory management SMB complaints OR frustrating",
+      "site:g2.com inventory management software reviews negative",
+      "site:capterra.com inventory management cons OR disadvantages",
+      "site:news.ycombinator.com inventory management problems OR alternative",
+      "inventory management SMB \"I wish\" OR \"why can't\"",
+      "inventory management SMB Google Trends"
+    ],
+    "prior_research_used": []
+  }
+}

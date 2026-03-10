@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "brave-search": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/brave-search-mcp"],
+      "env": {
+        "BRAVE_API_KEY": "your-brave-api-key-here"
+      },
+      "_comment": "Free tier: 2,000 queries/month. Get key at https://api.search.brave.com/"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"],
+      "_comment": "Browser automation. No API key needed."
+    }
+  }
+}

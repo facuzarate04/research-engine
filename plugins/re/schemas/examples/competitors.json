@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0",
+  "type": "competitors",
+  "niche": "inventory management SaaS for SMBs",
+  "slug": "inventory-management-saas-smbs",
+  "date": "2026-03-09",
+  "confidence": "high",
+  "total_found": 12,
+  "analyzed_in_depth": 4,
+  "competitors": [
+    {
+      "id": "comp-001",
+      "name": "Sortly",
+      "url": "https://www.sortly.com",
+      "description": "Visual inventory management for small businesses",
+      "target_market": "smb",
+      "founded_year": 2015,
+      "funding": "$5M Series A",
+      "pricing": {
+        "has_free_tier": true,
+        "plans": [
+          {
+            "name": "Free",
+            "price_monthly": 0,
+            "price_annual_monthly": 0,
+            "key_limits": "100 items, 1 user",
+            "notable": null
+          },
+          {
+            "name": "Advanced",
+            "price_monthly": 49,
+            "price_annual_monthly": 39,
+            "key_limits": "2,000 items, 3 users",
+            "notable": null
+          },
+          {
+            "name": "Ultra",
+            "price_monthly": 149,
+            "price_annual_monthly": 119,
+            "key_limits": "Unlimited items, 5 users",
+            "notable": "Most popular"
+          }
+        ],
+        "pricing_model": "flat",
+        "last_checked": "2026-03-09"
+      },
+      "features": {
+        "core": ["Visual inventory", "Barcode scanning", "QR labels", "Custom fields", "Reports"],
+        "notable_missing": ["Multi-warehouse sync", "Purchase orders", "API access on lower plans"],
+        "integrations": ["Shopify", "QuickBooks", "Zapier"]
+      },
+      "reviews": {
+        "g2_rating": 4.4,
+        "g2_reviews": 89,
+        "capterra_rating": 4.5,
+        "capterra_reviews": 210,
+        "top_complaints": [
+          "No real multi-warehouse support",
+          "Gets slow with large inventories",
+          "Mobile app crashes occasionally"
+        ],
+        "top_praises": [
+          "Very easy to set up",
+          "Great visual interface",
+          "Good photo support for items"
+        ]
+      },
+      "strengths": ["Ease of use", "Visual-first approach", "Good mobile app"],
+      "weaknesses": ["No multi-warehouse", "Limited integrations", "Expensive for features offered"]
+    },
+    {
+      "id": "comp-002",
+      "name": "inFlow",
+      "url": "https://www.inflowinventory.com",
+      "description": "Inventory and order management for SMBs",
+      "target_market": "smb",
+      "founded_year": 2007,
+      "funding": "Bootstrapped",
+      "pricing": {
+        "has_free_tier": false,
+        "plans": [
+          {
+            "name": "Entrepreneur",
+            "price_monthly": 110,
+            "price_annual_monthly": 89,
+            "key_limits": "1 user, 1 location",
+            "notable": null
+          },
+          {
+            "name": "Small Business",
+            "price_monthly": 279,
+            "price_annual_monthly": 219,
+            "key_limits": "5 users, 5 locations",
+            "notable": null
+          }
+        ],
+        "pricing_model": "flat",
+        "last_checked": "2026-03-09"
+      },
+      "features": {
+        "core": ["Multi-location", "Purchase orders", "Sales orders", "Barcode scanning", "Reporting"],
+        "notable_missing": ["Real-time sync between locations", "Mobile-first experience"],
+        "integrations": ["Shopify", "Amazon", "QuickBooks", "Xero"]
+      },
+      "reviews": {
+        "g2_rating": 4.1,
+        "g2_reviews": 42,
+        "capterra_rating": 4.3,
+        "capterra_reviews": 156,
+        "top_complaints": [
+          "Sync between locations has delays",
+          "Interface feels dated",
+          "Steep learning curve"
+        ],
+        "top_praises": [
+          "Powerful features for the price",
+          "Good B2B sales order management",
+          "Responsive support team"
+        ]
+      },
+      "strengths": ["Feature-rich", "B2B order management", "Multi-location support"],
+      "weaknesses": ["Dated UI", "No real-time sync", "High minimum price"]
+    }
+  ],
+  "market_observations": {
+    "pricing_trends": "Most SMB solutions charge $40-150/mo. Free tiers are limited to <200 items. Enterprise features start at $200+/mo.",
+    "feature_gaps": "No competitor offers reliable real-time multi-warehouse sync at the SMB price point. This is an enterprise feature priced at $500+/mo.",
+    "underserved_segments": "Micro-businesses (<5 employees, <$50/mo budget) have very few options beyond spreadsheets.",
+    "consolidation": "Market is fragmented. No single dominant player for SMBs. Sortly leads in ease-of-use, inFlow in features."
+  },
+  "metadata": {
+    "search_queries_used": [
+      "best inventory management software SMB 2025 2026",
+      "inventory management alternatives comparison",
+      "site:g2.com inventory management SMB category",
+      "site:capterra.com inventory management small business",
+      "inventory management SaaS startup funding crunchbase"
+    ],
+    "pages_scraped": 14,
+    "blocked_pages": []
+  }
+}

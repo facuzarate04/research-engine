@@ -1,0 +1,18 @@
+{
+  "name": "re",
+  "version": "2.0.0",
+  "description": "Evidence-based startup market research with structured JSON data layer. Parallel multi-agent architecture, vault-based persistence, agent-consumable output. Argentina-first, expandable to LATAM and global.",
+  "author": {
+    "name": "Facundo Zarate"
+  },
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "market-research",
+    "startup",
+    "argentina",
+    "latam",
+    "competitors",
+    "validation"
+  ]
+}

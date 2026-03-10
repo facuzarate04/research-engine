@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "type": "gaps",
+  "market": "inventory management SMBs",
+  "slug": "inventory-management-smbs",
+  "date": "2026-03-09",
+  "confidence": "medium",
+  "input_sources": {
+    "research_file": "research-inventory-management-smbs-2026-03-09.json",
+    "competitors_file": "competitors-inventory-management-saas-smbs-2026-03-09.json"
+  },
+  "gaps": [
+    {
+      "id": "gap-001",
+      "rank": 1,
+      "title": "No real-time multi-warehouse sync at SMB price point",
+      "status": "too_expensive",
+      "score": 9.0,
+      "scoring": {
+        "frequency": 3,
+        "severity": 3,
+        "pay_signal": 3,
+        "formula": "(3*3 + 3*4 + 3*3) / 10 = 3.0 → normalized 9/10"
+      },
+      "evidence": {
+        "pain_point_ids": ["pp-001"],
+        "complaint_count": 8,
+        "quotes": [
+          {
+            "text": "We lost $5k last month because our system showed stock at warehouse A when it was actually at B.",
+            "source_url": "https://reddit.com/r/smallbusiness/comments/example1",
+            "source_platform": "reddit"
+          }
+        ]
+      },
+      "current_solutions": [
+        {
+          "competitor_id": "comp-001",
+          "competitor_name": "Sortly",
+          "coverage": "none",
+          "notes": "Single-location only, no multi-warehouse support"
+        },
+        {
+          "competitor_id": "comp-002",
+          "competitor_name": "inFlow",
+          "coverage": "partial",
+          "notes": "Has multi-location but sync has 24h delay, users report data inconsistencies"
+        }
+      ],
+      "opportunity": {
+        "target_users": "SMBs with 2-5 warehouse/store locations doing $500K-5M revenue",
+        "willingness_to_pay": "yes",
+        "pay_evidence": "Multiple users mention they'd pay $50-100/mo for reliable real-time sync alone",
+        "technical_feasibility": "high",
+        "feasibility_notes": "WebSocket/event-driven sync is well-understood. Main challenge is offline-first mobile with conflict resolution."
+      }
+    },
+    {
+      "id": "gap-002",
+      "rank": 2,
+      "title": "No affordable option for micro-businesses (<$30/mo)",
+      "status": "unaddressed",
+      "score": 6.3,
+      "scoring": {
+        "frequency": 2,
+        "severity": 2,
+        "pay_signal": 2,
+        "formula": "(2*3 + 2*4 + 2*3) / 10 = 2.0 → normalized 6.3/10"
+      },
+      "evidence": {
+        "pain_point_ids": ["pp-002"],
+        "complaint_count": 5,
+        "quotes": [
+          {
+            "text": "Why do I need to pay $79/mo just to track 500 items? I'm a one-person shop.",
+            "source_url": "https://reddit.com/r/entrepreneur/comments/example3",
+            "source_platform": "reddit"
+          }
+        ]
+      },
+      "current_solutions": [
+        {
+          "competitor_id": "comp-001",
+          "competitor_name": "Sortly",
+          "coverage": "partial",
+          "notes": "Free tier exists but limited to 100 items — most micro-businesses need 200-1000"
+        }
+      ],
+      "opportunity": {
+        "target_users": "Solo entrepreneurs and micro-businesses with <10 employees",
+        "willingness_to_pay": "maybe",
+        "pay_evidence": "Users mention $10-20/mo as acceptable, some say they'd use a good free tool",
+        "technical_feasibility": "high",
+        "feasibility_notes": "Low-cost to serve with generous free tier and $15-25/mo paid plans"
+      }
+    }
+  ],
+  "non_gaps": [
+    {
+      "area": "Basic inventory tracking (add/remove/count items)",
+      "status": "well_served",
+      "served_by": ["Sortly", "inFlow", "Zoho Inventory", "many others"]
+    },
+    {
+      "area": "Barcode/QR code generation and printing",
+      "status": "well_served",
+      "served_by": ["Sortly", "inFlow", "SkuVault"]
+    }
+  ],
+  "metadata": {
+    "pain_points_analyzed": 3,
+    "competitors_cross_referenced": 2,
+    "gaps_found": 2,
+    "non_gaps_found": 2
+  }
+}
