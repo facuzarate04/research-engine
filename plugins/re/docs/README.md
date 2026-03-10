@@ -1,99 +1,74 @@
-# RE - Research Engine v2.0
+# Technical Documentation
 
-A Claude Code plugin for evidence-based startup market research with structured JSON data layer. Argentina-first focus, expandable to LATAM and global markets.
+Detailed docs for contributors and developers who want to understand or extend the plugin.
 
-## Architecture
+## How it works
 
-```
-Parallel Researcher Agents → JSON partials (/tmp) → Merge → Vault JSON (source of truth)
-                                                                    ↓
-                                                            Markdown (user display)
-                                                                    ↓
-                                                            Obsidian export (rendered views)
-```
-
-### Key Design Decisions
-
-- **JSON as source of truth**: All research data is stored as structured JSON in `~/Research-Vault/data/`. Markdown is a rendered view, not the source.
-- **Parallel agents**: Each skill launches 2-4 researcher agents in parallel (by source cluster), then merges results.
-- **Vault-first persistence**: Data is written to vault immediately, not to `/tmp`. Temp files are only used for in-progress partial results.
-- **Agent-consumable output**: JSON schemas enable other plugins, skills, and workflows to consume research data programmatically.
-- **Cross-session awareness**: Every skill checks the vault for prior research before starting, building on existing data.
-
-## Philosophy
-
-- **Evidence-based**: Every finding includes source URLs and confidence levels
-- **Honest**: Flags thin data instead of inflating confidence
-- **Argentina-first**: Deep understanding of AFIP, BCRA, MercadoLibre ecosystem
-- **Free tools**: Built on Claude's built-in WebSearch/WebFetch + optional free MCP servers
-- **Composable**: JSON output can be consumed by other agents, skills, and workflows
-
-## Installation
-
-### From GitHub
-
-```bash
-/plugin marketplace add facuzarate04/research-engine
-/plugin install re@research-engine
-```
-
-### For development
-
-```bash
-git clone https://github.com/facuzarate04/research-engine.git
-cd research-engine
-claude --plugin-dir ./plugins/re
-```
-
-### MCP Servers (optional)
-
-```bash
-cp .mcp.json.example .mcp.json
-# Edit .mcp.json and add your Brave Search API key
-```
-
-## Commands
-
-| Command | Description |
-|---------|-------------|
-| `/re` | Show status, vault stats, and help |
-| `/re:research <industry>` | Find real complaints, pain points, user feedback |
-| `/re:competitors <niche>` | Map competitors, pricing, features, weaknesses |
-| `/re:gaps <market>` | Cross-reference complaints vs existing solutions |
-| `/re:validate <idea>` | Check demand, alternatives, barriers for an idea |
-| `/re:argentina <sector>` | Argentina-specific market analysis |
-| `/re:export` | Render JSON data as Obsidian markdown |
-
-## Recommended Workflow
+The plugin is **pure markdown** — no code. Each file is a prompt that tells Claude Code what to do:
 
 ```
-/re:research → /re:competitors → /re:gaps → /re:validate → /re:export
-                                                              ↓
-                                                     /re:argentina
-                                                    (if AR-focused)
+commands/re/*.md     → Thin wrappers that invoke skills
+skills/re-*/SKILL.md → Orchestration logic (what to search, how to merge, what to output)
+agents/*.md          → Specialized behavior definitions (researcher, analyst, scraper)
+schemas/*.md         → JSON contracts for structured output
 ```
 
-1. **Research** a broad industry to find pain points
-2. **Map competitors** in the most promising niches
-3. **Find gaps** between complaints and existing solutions
-4. **Validate** specific ideas born from the gap analysis
-5. **Export** everything to Obsidian for long-term reference
+When you run `/re:research "topic"`, Claude Code:
 
-Each step reads prior results from the vault, so data accumulates and improves across steps.
+1. Reads the command file → invokes the skill
+2. The skill checks your context and prior research
+3. Launches 2-4 researcher agents in parallel (each searches different sources)
+4. Each agent writes partial JSON to `/tmp/`
+5. The skill merges partials into a single JSON → writes to vault
+6. Displays a markdown summary to you
+7. Cleans up temp files
 
-## Data Architecture
-
-### Vault Structure
+## Data flow
 
 ```
-Research-Vault/
-├── data/                 # JSON source of truth
+User: /re:research "topic"
+  ↓
+Skill reads context.json (if exists)
+  ↓
+Skill checks vault for prior research
+  ↓
+Skill launches parallel agents:
+  ├── Agent 1: Reddit + Forums     → /tmp/re-research/<slug>/reddit.json
+  ├── Agent 2: G2 + Capterra       → /tmp/re-research/<slug>/reviews.json
+  ├── Agent 3: HN + Tech forums    → /tmp/re-research/<slug>/hn-tech.json
+  └── Agent 4: LATAM sources       → /tmp/re-research/<slug>/latam.json
+  ↓
+Skill merges all partials
+  ↓
+Writes: ~/Research-Vault/data/research-<slug>-YYYY-MM-DD.json  (source of truth)
+  ↓
+Displays: Markdown summary to user
+  ↓
+Cleanup: rm -rf /tmp/re-research/<slug>/
+```
+
+## Agents
+
+| Agent | Role | Model | When used |
+|-------|------|-------|-----------|
+| **Researcher** | Searches web, extracts quotes and data points | sonnet | /re:research, /re:competitors, /re:validate, /re:argentina |
+| **Analyst** | Cross-references research + competitors to find gaps | inherit | /re:gaps |
+| **Scraper** | Extracts pricing, features, reviews from specific URLs | haiku | /re:competitors (deep dive) |
+
+All agents output JSON, never free-form markdown. Agent definitions are in `agents/`.
+
+## Vault structure
+
+```
+~/Research-Vault/
+├── context.json              ← User profile (from /re:setup)
+├── data/                     ← JSON source of truth
 │   ├── research-*.json
 │   ├── competitors-*.json
 │   ├── gaps-*.json
 │   ├── validate-*.json
 │   └── argentina-*.json
-├── Research/             # Rendered markdown (Obsidian)
+├── Research/                 ← Rendered Obsidian markdown
 ├── Competitors/
 ├── Gaps/
 ├── Validation/
@@ -101,72 +76,78 @@ Research-Vault/
 └── Templates/
 ```
 
-### Data Schemas
+**JSON files** are the source of truth. **Markdown files** are rendered views generated by `/re:export`. Edit JSON to correct data; re-run export to regenerate markdown.
 
-Documented in `../schemas/`:
+## Schemas
 
-| Schema | Description |
-|--------|-------------|
-| `research.md` | Pain points, complaints, user feedback |
-| `competitors.md` | Competitor profiles, pricing, features |
-| `gaps.md` | Gap analysis with ranked scores |
-| `validate.md` | Startup idea validation scorecard |
-| `argentina.md` | Argentina-specific market brief |
+Each research type has a documented JSON schema in `schemas/` with examples in `schemas/examples/`.
 
-### Consuming Data from Other Agents
+| Schema | Fields | Example |
+|--------|--------|---------|
+| `research.md` | pain_points, market_signals, data_gaps | `examples/research.json` |
+| `competitors.md` | competitors[], market_observations | `examples/competitors.json` |
+| `gaps.md` | gaps[] with scoring, non_gaps | `examples/gaps.json` |
+| `validate.md` | scorecard, barriers, kill_criteria | — |
+| `argentina.md` | regulatory, local_competitors, export_potential | — |
+| `context.md` | profile, preferences, notes | — |
 
-Any agent, skill, or workflow can consume research data:
+## Effort scaling
+
+Skills scale agent count and tool calls based on topic complexity:
+
+| Complexity | Agents | Tool calls | Example |
+|-----------|--------|------------|---------|
+| Narrow | 2 | ~15-20 | "barcode scanning apps" |
+| Standard | 3 | ~25-35 | "inventory management for SMBs" |
+| Broad/LATAM | 4 | ~35-45 | "e-commerce logistics in Argentina" |
+
+## Context system
+
+`~/Research-Vault/context.json` stores user preferences:
+- Business type, team size, geography
+- Focus/avoid segments
+- Known competitors (skip re-discovery)
+- Free-form notes
+
+Created via `/re:setup` or inline during first `/re:research`. All skills read it silently. If it doesn't exist, everything works normally — context only improves results, never blocks them.
+
+## Consuming data from other plugins
+
+Any Claude Code plugin or workflow can read research data:
 
 ```
-# Find research data
 Glob("~/Research-Vault/data/*fintech*.json")
-
-# Read structured data
 Read("~/Research-Vault/data/research-fintech-2026-03-09.json")
-
-# Parse JSON and use pain_points, competitors, gaps, etc.
 ```
 
-## MCP Servers (Optional)
+The JSON follows documented schemas — `pain_points[].id`, `competitors[].id`, `gaps[].pain_point_ids` provide cross-references between files.
 
-| Server | Purpose | Cost | Setup |
-|--------|---------|------|-------|
-| Brave Search | Extended web search (2,000 queries/month) | Free | [Setup Guide](setup-mcp.md) |
-| Playwright | Browser automation for interactive pages | Free | [Setup Guide](setup-mcp.md) |
+## Confidence levels
 
-See [setup-mcp.md](setup-mcp.md) for detailed configuration.
+| Level | Criteria | What it means |
+|-------|----------|---------------|
+| **HIGH** | 5+ independent sources | Strong evidence, safe to act on |
+| **MEDIUM** | 2-4 sources | Reasonable evidence, validate further |
+| **LOW** | 1 source or indirect | Thin data, treat as hypothesis |
 
-## Confidence Levels
+## MCP servers
 
-- **HIGH**: 5+ independent sources confirm this
-- **MEDIUM**: 2-4 sources, or strong indirect evidence
-- **LOW**: 1 source, or extrapolated from limited data
+Optional. See [setup-mcp.md](setup-mcp.md).
 
-## Agents
+| Server | Purpose | Cost |
+|--------|---------|------|
+| Brave Search | Extended web search | Free (2,000/month) |
+| Playwright | Browser automation for JS-rendered pages | Free (local) |
 
-| Agent | Purpose | Model | Output |
-|-------|---------|-------|--------|
-| Researcher | Deep web research across multiple platforms | sonnet | JSON |
-| Analyst | Cross-reference data, identify patterns and gaps | inherit | JSON |
-| Scraper | Extract pricing, features, reviews from URLs | haiku | JSON |
+## Contributing
 
-## Changelog
+```bash
+git clone https://github.com/facuzarate04/research-engine.git
+cd research-engine
+claude --plugin-dir ./plugins/re
+```
 
-### v2.0.0
-
-- JSON as source of truth (replaces markdown-first approach)
-- Parallel multi-agent research (2-4 agents per skill)
-- Vault-based persistence with `data/` directory
-- Cross-session awareness (skills check for prior research)
-- Agent-consumable output with documented schemas
-- Export becomes a render operation (JSON → Obsidian markdown)
-
-### v1.0.0
-
-- Initial release with 7 commands
-- 3 specialized agents (researcher, analyst, scraper)
-- Obsidian vault export with bidirectional links
-- Argentina-first focus
+All plugin logic is in markdown files. Edit a skill, save, and test — changes apply immediately without restarting Claude Code.
 
 ## License
 
